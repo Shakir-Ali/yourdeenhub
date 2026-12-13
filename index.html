@@ -44,6 +44,8 @@ th,td{padding:6px 4px;text-align:center;font-size:14px}th{font-weight:600;color:
 .cal .cb{width:100%;height:42px;color:var(--ink);font-size:14px}.cal .cb.on{color:var(--ai)}.cal i{font-style:normal;text-align:center;color:var(--mu);font-size:12px}
 .bar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin:10px 0}.bar div{height:100%;background:var(--ac)}
 .bt{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+footer a{color:var(--ac)}
+.ab ul{margin:0;padding-left:20px}.ab li{margin-bottom:10px;max-width:68ch}.ab p{max-width:68ch}.ab a{color:var(--ac)}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--ln);color:var(--mu);font-size:13.5px}
 </style>
 </head>
@@ -51,7 +53,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--ln);color:var
 <div class="w">
 <header><a class="logo" href="#home">Your Deen Hub</a><nav id="nav"></nav></header>
 <main id="app"></main>
-<footer>Free tools, no accounts. Trackers are saved only in this browser on this device, so clearing browser data erases them. These tools are aids, not a source of rulings: for your own situation, ask a qualified scholar.</footer>
+<footer><a href="#about">About and sources</a> · Free tools, no accounts. Trackers are saved only in this browser on this device, so clearing browser data erases them. These tools are aids, not a source of rulings: for your own situation, ask a qualified scholar.</footer>
 </div>
 <script>
 (function(){
@@ -128,9 +130,21 @@ var r=ramadan();
 a.innerHTML='<h1>Hijri dates</h1><p class="lead">Dates use the Umm al-Qura calendar. Local moon sighting can differ by a day.</p><div class="card"><span class="mu">Today</span><div class="big">'+hs(new Date())+'</div></div><div class="card"><span class="mu">Ramadan</span><div class="big">'+(r?(r.on?"Day "+r.day+" of Ramadan":r.days+" days to go"):"")+'</div></div><div class="card"><label>Convert a date to Hijri<input id="dt" type="date" value="'+ymd(new Date())+'"></label><div class="big" id="out"></div></div>';
 function go(){var v=$("dt").value;$("out").textContent=v?hs(new Date(v+"T12:00:00")):""}$("dt").oninput=go;go()};
 
+V.about=function(a){
+a.className="ab";
+a.innerHTML='<h1>About and sources</h1><p class="lead">Your Deen Hub is a small, free set of tools for daily worship. It exists to help, not to issue rulings.</p>'+
+'<div class="card"><h2>What these tools are not</h2><p>They are aids for calculating and keeping track. They are not fatwas. Where scholars differ, the tools say so, and for your own situation you should ask a qualified scholar you trust.</p></div>'+
+'<div class="card"><h2>How each tool works</h2><ul>'+
+'<li><strong>Zakat calculator.</strong> Zakat is 2.5% of your net zakatable wealth, if it has stayed above the Nisab for a full lunar year. The Nisab is 87.48 g of gold or 612.36 g of silver, valued at the price you enter. Scholars differ on whether to use gold or silver, so you can choose. Only debts due within the coming year are deducted. Your home, personal car and everyday items are left out. Schools of thought differ on personal jewellery and on retirement funds, so check those with a scholar.</li>'+
+'<li><strong>Hijri dates and Ramadan countdown.</strong> Dates come from the Umm al-Qura calendar built into your browser. Local moon sighting can differ by a day, so treat the Ramadan date as an estimate.</li>'+
+'<li><strong>Quran planner.</strong> It uses the standard 604-page Madinah mushaf and simply divides the pages you have left by the days until your finish date.</li>'+
+'<li><strong>Prayer and fasting trackers.</strong> They are personal records only. They do not give prayer times and they do not judge whether a prayer or fast is valid.</li></ul></div>'+
+'<div class="card"><h2>Where the figures come from</h2><p>The 2.5% rate and the Nisab thresholds come from the classical fiqh tradition and are stated by contemporary fatwa bodies and scholars. The Umm al-Qura calendar is the official calendar of Saudi Arabia, and the 604-page layout is the common Madinah mushaf printing. We will add direct references to scholarly sources as the site grows.</p></div>'+
+'<div class="card"><h2>Privacy</h2><p>There are no accounts and no tracking on this site. Your trackers and settings are saved only in your own browser and are never sent to us. Clearing your browser data erases them. The site loads its fonts from Google Fonts, so Google receives the basic request details, such as your IP address, when a page loads.</p></div>'+
+'<div class="card"><h2>Who made this</h2><p>Your Deen Hub is built by an independent individual, with the help of AI tools, as a free project. Mistakes are possible. If you spot one, please <a href="https://github.com/shakir-ali/yourdeenhub/issues" rel="noopener">report it here</a> and it will be corrected. May Allah accept it and make it beneficial.</p></div>'};
 function route(){var h=location.hash.slice(1);if(!V[h])h="home";
-$("nav").innerHTML=T.map(function(x){return'<a href="#'+x[0]+'"'+(x[0]===h?' class="on"':"")+'>'+x[1].split(" ")[0]+'</a>'}).join("");
-V[h]($("app"));document.title=(h==="home"?"":T.filter(function(x){return x[0]===h})[0][1]+" – ")+"Your Deen Hub"}
+$("nav").innerHTML=T.map(function(x){return'<a href="#'+x[0]+'"'+(x[0]===h?' class="on"':"")+'>'+x[1].split(" ")[0]+'</a>'}).join("")+'<a href="#about"'+(h==="about"?' class="on"':"")+'>About</a>';
+$("app").className="";V[h]($("app"));document.title=(h==="home"?"":(h==="about"?"About and sources":T.filter(function(x){return x[0]===h})[0][1])+" – ")+"Your Deen Hub"}
 window.addEventListener("hashchange",route);route();
 })();
 </script>
