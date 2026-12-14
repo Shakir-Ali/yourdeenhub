@@ -48,6 +48,8 @@ th,td{padding:6px 4px;text-align:center;font-size:14px}th{font-weight:600;color:
 .bt{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
 footer a,.card a{color:var(--ac)}
 .hero a{color:var(--ai)}
+.tr-now td{background:var(--soft);font-weight:600}
+@media print{header,footer,.noprint,nav{display:none!important}body{background:#fff;color:#000}.card{border:0;padding:0}.card.sc{overflow:visible}table{min-width:0}th,td{padding:3px 4px;font-size:13px}.lead,.mu{color:#333}}
 .strip{display:flex;align-items:stretch;gap:6px}.pcells{flex:1;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 .pcell{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;border-radius:8px;text-align:center}.pcell b{font:600 13px "Instrument Sans",sans-serif}.pcell .t{font-size:11.5px;color:var(--mu);line-height:1.2}.pcell.nx{background:var(--soft)}.pcell.nx b{color:var(--ac)}.pcell .cb{width:36px;height:36px}
 .qcell{width:84px;flex:none;border-left:1px solid var(--ln);padding:8px 0 0 6px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.qcell b{font-size:12px}.qcell #mc{cursor:pointer}.qcell .mu{font-size:11px;line-height:1.25}
@@ -76,7 +78,7 @@ var MN=["Muharram","Safar","Rabi al-Awwal","Rabi al-Thani","Jumada al-Awwal","Ju
 var HF=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"numeric",year:"numeric"});
 function hj(d){var o={};HF.formatToParts(d).forEach(function(p){if(p.type!=="literal"&&p.type!=="era")o[p.type]=parseInt(p.value,10)});return{d:o.day,m:o.month,y:o.year}}
 function hs(d){var h=hj(d);return h.d+" "+MN[h.m-1]+" "+h.y+" AH"}
-var T=[["zakat","Zakat calculator","Work out Zakat in any currency."],["times","Salah times","Daily prayer times for your location, with the next prayer."],["qibla","Qibla finder","Find the direction of the Kaaba with a live compass."],["tasbih","Tasbih counter","Count dhikr with a tap and keep a running total."],["prayers","Prayer tracker","Tick off your five daily prayers and keep a streak."],["fasting","Fasting tracker","Track fasts and the qada you owe."],["quran","Quran planner","Set a finish date and see pages per day."],["hijri","Hijri dates","Convert a date and count down to Ramadan."],["backup","Backup and restore","Save your trackers to a file and restore them."]];
+var T=[["zakat","Zakat calculator","Work out Zakat in any currency."],["times","Salah times","Daily prayer times for your location, with the next prayer."],["qibla","Qibla finder","Find the direction of the Kaaba with a live compass."],["tasbih","Tasbih counter","Count dhikr with a tap and keep a running total."],["prayers","Prayer tracker","Tick off your five daily prayers and keep a streak."],["fasting","Fasting tracker","Track fasts and the qada you owe."],["quran","Quran planner","Set a finish date and see pages per day."],["hijri","Hijri dates","Convert a date and count down to Ramadan."],["ramadan","Ramadan timetable","Suhoor and Iftar times for every day of Ramadan, printable."],["backup","Backup and restore","Save your trackers to a file and restore them."]];
 var V={};
 function ramadan(){var d=new Date();d.setHours(12,0,0,0);var h=hj(d);if(h.m===9)return{on:true,day:h.d};for(var i=1;i<400;i++){d.setDate(d.getDate()+1);var x=hj(d);if(x.m===9&&x.d===1)return{on:false,days:i,date:new Date(d)}}return null}
 
@@ -176,7 +178,7 @@ btn.onclick=function(){var DE=window.DeviceOrientationEvent;if(DE&&typeof DE.req
 V.home=function(a){
 var P=ptLoad(),has=okP(P),r=ramadan(),PN=["Fajr","Dhuhr","Asr","Maghrib","Isha"],KY=["fajr","dhuhr","asr","maghrib","isha"],D=g("pr",{}),k=ymd(new Date()),cur=null;
 var rl=r?(r.on?"Ramadan day "+r.day:r.days+" days until Ramadan, around "+r.date.toLocaleDateString(undefined,{day:"numeric",month:"long"})):"";
-a.innerHTML='<h1>Small tools for a steady deen</h1><div class="hero"><span>'+hs(new Date())+'</span><b id="hb"></b><span>'+(has?rl:'<a href="#times">Set your location for prayer times</a>')+'</span></div><div class="card"><h2>Today’s prayers</h2><div class="strip"><div class="pcells" id="pc"></div><div class="qcell" id="qc"></div></div><p class="mu" id="pf"></p></div><h2 style="margin-top:26px">All tools</h2><div class="tools">'+T.map(function(x){return'<a href="#'+x[0]+'"><strong>'+x[1]+'</strong><span>'+x[2]+'</span></a>'}).join("")+'</div>';
+a.innerHTML='<h1>Small tools for a steady deen</h1><div class="hero"><span>'+hs(new Date())+'</span><b id="hb"></b><span>'+(has?rl+' · <a href="#ramadan">Ramadan timetable</a>':'<a href="#times">Set your location for prayer times</a>')+'</span></div><div class="card"><h2>Today’s prayers</h2><div class="strip"><div class="pcells" id="pc"></div><div class="qcell" id="qc"></div></div><p class="mu" id="pf"></p></div><h2 style="margin-top:26px">All tools</h2><div class="tools">'+T.map(function(x){return'<a href="#'+x[0]+'"><strong>'+x[1]+'</strong><span>'+x[2]+'</span></a>'}).join("")+'</div>';
 function olddraw(){var row=D[k]||[0,0,0,0,0],n=has?nextP(P):null,t=has?calc(new Date(),P):null;cur=n&&n.k;
 $("hb").textContent=n?n.txt:(r?(r.on?"Ramadan day "+r.day:r.days+" days to Ramadan"):"");
 $("pc").innerHTML='<h2>Today’s prayers</h2>'+PN.map(function(p,i){return'<div class="pr'+(n&&n.k===KY[i]?" nx":"")+'"><span>'+p+'</span><span class="mu">'+(t?ft(t[KY[i]]):"")+'</span><button class="cb'+(row[i]?" on":"")+'" data-j="'+i+'" aria-label="Mark '+p+' as prayed">'+(row[i]?"✓":"")+'</button></div>'}).join("")+(t?'<p class="mu">Sunrise '+ft(t.sunrise)+'</p>':'')+'<p class="mu">'+streakOf(D)+'-day streak · <a href="#prayers">Full tracker</a>'+(has?"":' · <a href="#times">Set location for times</a>')+'</p>';
@@ -239,6 +241,18 @@ $("la").onchange=setc;$("lo").onchange=setc;
 $("me").onchange=function(){P.method=this.value;s("pt",P);render();nxt()};
 $("as").onchange=function(){P.asr=+this.value;s("pt",P);render();nxt()}}
 render();nxt();window.dhT=setInterval(nxt,30000)};
+V.ramadan=function(a){
+var P=ptLoad();
+function render(msg){
+var has=okP(P),t0=new Date();t0.setHours(12,0,0,0);var r=ramadan(),st=null;
+if(r){if(r.on){st=new Date(t0);st.setDate(st.getDate()-(r.day-1))}else{st=new Date(r.date);st.setHours(12,0,0,0)}}
+var rows="",today=ymd(t0);
+if(st&&has){for(var i=0;i<30;i++){var d=new Date(st);d.setDate(st.getDate()+i);if(hj(d).m!==9)break;var tm=calc(d,P);rows+='<tr'+(ymd(d)===today?' class="tr-now"':'')+'><td>'+(i+1)+'</td><td>'+d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})+'</td><td>'+ft(tm.fajr)+'</td><td>'+ft(tm.maghrib)+'</td></tr>'}}
+var yr=st?hj(st).y:"";
+a.innerHTML='<h1>Ramadan timetable</h1><p class="lead">Suhoor and Iftar times for each day of Ramadan'+(yr?' '+yr+' AH':'')+(st?', starting around '+st.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}):'')+'.</p>'+
+(has?'<div class="card sc"><table><tr><th>Day</th><th>Date</th><th>Suhoor ends (Fajr)</th><th>Iftar (Maghrib)</th></tr>'+rows+'</table></div><div class="bt noprint">'+(window.self===window.top?'<button class="p" id="pr0">Print or save as PDF</button>':'')+'<a href="#times">Change location or method</a></div><p class="mu">Method: '+(M[P.method]?M[P.method].n:"")+'. Dates follow the Umm al-Qura calendar, and moon sighting can move them by a day. Times are calculated and can differ a few minutes from your local mosque, so many people stop eating a little before Fajr to be safe.</p>':'<div class="card"><p>Set your location to see the timetable.</p><div class="bt"><button class="p" id="gl">Use my location</button></div><p class="mu" id="gm">'+(msg||"")+'</p><p class="mu">Or enter coordinates on the <a href="#times">Salah times</a> page.</p></div>');
+if(has){var b=$("pr0");if(b)b.onclick=function(){window.print()}}else $("gl").onclick=function(){geo(function(){P=ptLoad();render()},function(m){render(m)})}}
+render()};
 V.backup=function(a){
 var K=["zk","pr","fs","qada","qr","pt","tb"];
 function make(){var d={};K.forEach(function(k){var v=g(k,null);if(v!==null)d[k]=v});return JSON.stringify({app:"yourdeenhub",version:1,saved:new Date().toISOString(),data:d})}
@@ -262,6 +276,7 @@ a.innerHTML='<h1>About and sources</h1><p class="lead">Your Deen Hub is a small,
 '<li><strong>Zakat calculator.</strong> Zakat is 2.5% of your net zakatable wealth, if it has stayed above the Nisab for a full lunar year. The Nisab is 87.48 g of gold or 612.36 g of silver, valued at the price you enter. Scholars differ on whether to use gold or silver, so you can choose. Only debts due within the coming year are deducted. Your home, personal car and everyday items are left out. Schools of thought differ on personal jewellery and on retirement funds, so check those with a scholar.</li>'+
 '<li><strong>Hijri dates and Ramadan countdown.</strong> Dates come from the Umm al-Qura calendar built into your browser. Local moon sighting can differ by a day, so treat the Ramadan date as an estimate.</li>'+
 '<li><strong>Quran planner.</strong> It uses the standard 604-page Madinah mushaf and simply divides the pages you have left by the days until your finish date.</li>'+
+'<li><strong>Ramadan timetable.</strong> Suhoor ends at the calculated Fajr time and Iftar is the calculated Maghrib time for your location, for each day of Ramadan on the Umm al-Qura calendar. Moon sighting can shift the dates by a day, and times can differ a few minutes from your local mosque.</li>'+
 '<li><strong>Tasbih counter and Qibla finder.</strong> The counter only counts taps on your device. The Qibla direction is calculated from your coordinates, and the live compass uses your phone’s sensor, which can be off by a few degrees.</li>'+
 '<li><strong>Salah times.</strong> Times are calculated in your browser from your coordinates, using the method and Asr rule you pick. They can differ by a few minutes from your local mosque, so follow your local timetable if it disagrees.</li>'+
 '<li><strong>Prayer and fasting trackers.</strong> They are personal records only. They do not give prayer times and they do not judge whether a prayer or fast is valid.</li></ul></div>'+
