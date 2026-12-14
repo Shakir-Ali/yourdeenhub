@@ -30,7 +30,7 @@ h2{font:600 20px Fraunces,Georgia,serif;margin:0 0 10px}
 .card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:18px;margin-bottom:16px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.row{grid-template-columns:1fr}}
 label{display:block;font-weight:500;font-size:15px;margin-bottom:12px}label small{display:block;font-weight:400;color:var(--mu);font-size:13px}
-input,select{width:100%;margin-top:5px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:7px}
+input,select,textarea{width:100%;margin-top:5px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:7px}
 button{font:600 14px "Instrument Sans",sans-serif;padding:9px 14px;border-radius:7px;border:1px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer}
 button.p{background:var(--ac);color:var(--ai)}
 :focus-visible{outline:3px solid var(--br);outline-offset:1px}
@@ -65,7 +65,7 @@ var MN=["Muharram","Safar","Rabi al-Awwal","Rabi al-Thani","Jumada al-Awwal","Ju
 var HF=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"numeric",year:"numeric"});
 function hj(d){var o={};HF.formatToParts(d).forEach(function(p){if(p.type!=="literal"&&p.type!=="era")o[p.type]=parseInt(p.value,10)});return{d:o.day,m:o.month,y:o.year}}
 function hs(d){var h=hj(d);return h.d+" "+MN[h.m-1]+" "+h.y+" AH"}
-var T=[["zakat","Zakat calculator","Work out Zakat in any currency."],["prayers","Prayer tracker","Tick off your five daily prayers and keep a streak."],["fasting","Fasting tracker","Track fasts and the qada you owe."],["quran","Quran planner","Set a finish date and see pages per day."],["hijri","Hijri dates","Convert a date and count down to Ramadan."]];
+var T=[["zakat","Zakat calculator","Work out Zakat in any currency."],["prayers","Prayer tracker","Tick off your five daily prayers and keep a streak."],["fasting","Fasting tracker","Track fasts and the qada you owe."],["quran","Quran planner","Set a finish date and see pages per day."],["hijri","Hijri dates","Convert a date and count down to Ramadan."],["backup","Backup and restore","Save your trackers to a file and restore them."]];
 var V={};
 function ramadan(){var d=new Date();d.setHours(12,0,0,0);var h=hj(d);if(h.m===9)return{on:true,day:h.d};for(var i=1;i<400;i++){d.setDate(d.getDate()+1);var x=hj(d);if(x.m===9&&x.d===1)return{on:false,days:i,date:new Date(d)}}return null}
 
@@ -130,6 +130,21 @@ var r=ramadan();
 a.innerHTML='<h1>Hijri dates</h1><p class="lead">Dates use the Umm al-Qura calendar. Local moon sighting can differ by a day.</p><div class="card"><span class="mu">Today</span><div class="big">'+hs(new Date())+'</div></div><div class="card"><span class="mu">Ramadan</span><div class="big">'+(r?(r.on?"Day "+r.day+" of Ramadan":r.days+" days to go"):"")+'</div></div><div class="card"><label>Convert a date to Hijri<input id="dt" type="date" value="'+ymd(new Date())+'"></label><div class="big" id="out"></div></div>';
 function go(){var v=$("dt").value;$("out").textContent=v?hs(new Date(v+"T12:00:00")):""}$("dt").oninput=go;go()};
 
+V.backup=function(a){
+var K=["zk","pr","fs","qada","qr"];
+function make(){var d={};K.forEach(function(k){var v=g(k,null);if(v!==null)d[k]=v});return JSON.stringify({app:"yourdeenhub",version:1,saved:new Date().toISOString(),data:d})}
+function load(t){var o;try{o=JSON.parse(t)}catch(e){return "That is not a valid backup."}
+if(!o||o.app!=="yourdeenhub"||!o.data||typeof o.data!=="object")return "That is not a Your Deen Hub backup.";
+for(var i=0;i<K.length;i++){var k=K[i];if(k in o.data){var v=o.data[k],ok=k==="qada"?typeof v==="number":(v&&typeof v==="object"&&!Array.isArray(v));if(!ok)return "The backup looks damaged, so nothing was changed."}}
+var n=0;K.forEach(function(k){if(k in o.data){s(k,o.data[k]);n++}else{try{localStorage.removeItem("dh-"+k)}catch(e){}}});
+return "Restored "+n+" tracker"+(n===1?"":"s")+". Open any tracker to see it."}
+a.innerHTML='<h1>Backup and restore</h1><p class="lead">Your trackers live only in this browser. Save a backup to keep them safe, or to move them to another phone or computer.</p><div class="card"><h2>Back up</h2><p class="mu">Covers your Zakat entries, prayer log, fasting log, qada count and Quran plan.</p><div class="bt"><button class="p" id="dl">Download backup file</button><button id="cp">Copy backup code</button></div><p class="mu" id="m1"></p></div><div class="card"><h2>Restore</h2><p class="mu">Restoring replaces the trackers currently saved in this browser with the ones in the backup.</p><label>Backup file<input id="fl" type="file" accept=".json,application/json"></label><label>Or paste a backup code<textarea id="tx" rows="4"></textarea></label><div class="bt"><button class="p" id="rs">Restore from backup</button></div><p id="m2"></p></div>';
+$("dl").onclick=function(){try{var b=new Blob([make()],{type:"application/json"}),u=URL.createObjectURL(b),l=document.createElement("a");l.href=u;l.download="yourdeenhub-backup-"+ymd(new Date())+".json";document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000);$("m1").textContent="Backup file saved. If nothing downloaded, use Copy backup code instead."}catch(e){$("m1").textContent="Download is not available here. Use Copy backup code instead."}};
+$("cp").onclick=function(){try{navigator.clipboard.writeText(make()).then(function(){$("m1").textContent="Copied. Paste it into a note or message to yourself."},function(){$("m1").textContent="Copying is not allowed here. Use the download button."})}catch(e){$("m1").textContent="Copying is not allowed here. Use the download button."}};
+$("fl").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$("tx").value=r.result};r.readAsText(f)};
+var armed=false,tm;$("rs").onclick=function(){var t=$("tx").value.trim();if(!t){$("m2").textContent="Choose a backup file or paste a backup code first.";return}
+if(!armed){armed=true;$("rs").textContent="Tap again to replace my data";$("m2").textContent="";tm=setTimeout(function(){armed=false;$("rs").textContent="Restore from backup"},6000);return}
+clearTimeout(tm);armed=false;$("rs").textContent="Restore from backup";$("m2").textContent=load(t)}};
 V.about=function(a){
 a.className="ab";
 a.innerHTML='<h1>About and sources</h1><p class="lead">Your Deen Hub is a small, free set of tools for daily worship. It exists to help, not to issue rulings.</p>'+
