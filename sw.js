@@ -1,7 +1,7 @@
 // Your Deen Hub service worker: lets the site open offline and be installed.
 // Pages: network first (so updates show up), falling back to the saved copy.
 // Icons, fonts and other files: served from the saved copy and refreshed in the background.
-const CACHE = "dh-v2";
+const CACHE = "dh-v3";
 const PRECACHE = ["/", "/index.html", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/favicon.svg", "/guides/"];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 

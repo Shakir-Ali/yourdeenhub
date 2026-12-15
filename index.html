@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("dh-theme")||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Your Deen Hub</title>
 <meta name="description" content="Free Islamic tools: Zakat calculator in any currency, prayer times, Qibla finder, tasbih counter, prayer and fasting trackers, and Hijri dates. No sign-up, and your data stays on your device.">
 <link rel="canonical" href="https://yourdeenhub.com/">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#f6f7f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1815" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <meta property="og:type" content="website">
@@ -27,10 +27,8 @@
 <meta name="claude:search" content="Your Deen Hub is a small set of free Islamic tools: Zakat calculator in any currency, daily prayer tracker, fasting and qada tracker, Quran reading planner, and a Hijri date and Ramadan countdown. Trackers are saved only on the person's own device. Looks like a calm green-and-paper utility site.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f7f3;--sf:#fff;--ink:#16241f;--mu:#5b6b64;--ln:#d9dfd9;--ac:#0e5a4a;--ai:#fff;--br:#a97a1c;--soft:#e3efe9;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1815;--sf:#17231f;--ink:#e8efeb;--mu:#9bb0a7;--ln:#2a3b35;--ac:#4fc1a6;--ai:#06211a;--br:#e0b04f;--soft:#1d3029;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1815;--sf:#17231f;--ink:#e8efeb;--mu:#9bb0a7;--ln:#2a3b35;--ac:#4fc1a6;--ai:#06211a;--br:#e0b04f;--soft:#1d3029;color-scheme:dark}
+:root{--bg:#0b0b0b;--sf:#151412;--ink:#f3ede0;--mu:#a99f88;--ln:#2e2a1d;--ac:#d4a93c;--ai:#0b0b0b;--br:#d4a93c;--soft:#1d1a12;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+:root[data-theme="light"]{--bg:#f6f1e4;--sf:#fffdf7;--ink:#17130a;--mu:#6a5f46;--ln:#ddd2b4;--ac:#7f5f0e;--ai:#fffdf7;--br:#a97a1c;--soft:#efe6cc;color-scheme:light}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Instrument Sans",system-ui,sans-serif}
 .w{max-width:980px;margin:0 auto;padding:0 18px 70px}
@@ -68,7 +66,7 @@ footer a,.card a{color:var(--ac)}
 [hidden]{display:none!important}#inst{padding:6px 12px;font-size:13px}
 .hero a{color:var(--ai)}
 .tr-now td{background:var(--soft);font-weight:600}
-@media print{header,footer,.noprint,nav{display:none!important}body{background:#fff;color:#000}.card{border:0;padding:0}.card.sc{overflow:visible}table{min-width:0}th,td{padding:3px 4px;font-size:13px}.lead,.mu{color:#333}}
+@media print{header,footer,.noprint,nav,.band{display:none!important}body{background:#fff;color:#000}.card{border:0;padding:0}.card.sc{overflow:visible}table{min-width:0}th,td{padding:3px 4px;font-size:13px}.lead,.mu{color:#333}}
 .strip{display:flex;align-items:stretch;gap:6px}.pcells{flex:1;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 .pcell{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;border-radius:8px;text-align:center}.pcell b{font:600 13px "Instrument Sans",sans-serif}.pcell .t{font-size:11.5px;color:var(--mu);line-height:1.2}.pcell.nx{background:var(--soft)}.pcell.nx b{color:var(--ac)}.pcell .cb{width:36px;height:36px}
 .qcell{width:84px;flex:none;border-left:1px solid var(--ln);padding:8px 0 0 6px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.qcell b{font-size:12px}.qcell #mc{cursor:pointer}.qcell .mu{font-size:11px;line-height:1.25}
@@ -79,11 +77,18 @@ footer a,.card a{color:var(--ac)}
 .tap{display:block;width:min(70vw,250px);height:min(70vw,250px);margin:16px auto;border-radius:50%;border:0;background:var(--ac);color:var(--ai);font:700 64px Fraunces,Georgia,serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}.tap:active{transform:scale(.97)}
 .ab ul{margin:0;padding-left:20px}.ab li{margin-bottom:10px;max-width:68ch}.ab p{max-width:68ch}.ab a{color:var(--ac)}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--ln);color:var(--mu);font-size:13.5px}
+
+.band{height:14px;margin:0 0 4px;border-top:1px solid var(--br);border-bottom:1px solid var(--br);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12'%3E%3Cpath d='M14 1L21 6L14 11L7 6Z' fill='none' stroke='%23d4a93c' stroke-width='1'/%3E%3Ccircle cx='0' cy='6' r='1.3' fill='%23d4a93c'/%3E%3Ccircle cx='28' cy='6' r='1.3' fill='%23d4a93c'/%3E%3C/svg%3E") repeat-x center}
+:root[data-theme="light"] .band{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12'%3E%3Cpath d='M14 1L21 6L14 11L7 6Z' fill='none' stroke='%23a97a1c' stroke-width='1'/%3E%3Ccircle cx='0' cy='6' r='1.3' fill='%23a97a1c'/%3E%3Ccircle cx='28' cy='6' r='1.3' fill='%23a97a1c'/%3E%3C/svg%3E")}
+h1::after{content:"";display:block;width:56px;height:3px;background:var(--br);margin-top:12px;border-radius:2px}
+.big{color:var(--ac)}.card{border-radius:12px}.logo svg{outline:1px solid var(--ln)}nav a.on{color:var(--ac)}
+.tg{padding:6px 12px;font-size:13px;border-color:var(--br)}
 </style>
 </head>
 <body>
 <div class="w">
-<header><a class="logo" href="#home"><svg class="lg" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b0b0b"/><path d="M30 76V46C30 32 42 24 50 10C58 24 70 32 70 46V76" fill="none" stroke="#d4a93c" stroke-width="5.5" stroke-linejoin="round"/><path d="M39 62A11 11 0 0 1 61 62Z" fill="#d4a93c"/><line x1="36" y1="62" x2="64" y2="62" stroke="#d4a93c" stroke-width="3" stroke-linecap="round"/><path d="M18 75C28 71 42 71 49 76V90C42 85 28 85 18 90Z" fill="#d4a93c"/><path d="M82 75C72 71 58 71 51 76V90C58 85 72 85 82 90Z" fill="#d4a93c"/></svg><span>Your Deen Hub</span></a><nav id="nav"></nav><button id="inst" hidden>Install app</button></header>
+<div class="band" aria-hidden="true"></div>
+<header><a class="logo" href="#home"><svg class="lg" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b0b0b"/><path d="M30 76V46C30 32 42 24 50 10C58 24 70 32 70 46V76" fill="none" stroke="#d4a93c" stroke-width="5.5" stroke-linejoin="round"/><path d="M39 62A11 11 0 0 1 61 62Z" fill="#d4a93c"/><line x1="36" y1="62" x2="64" y2="62" stroke="#d4a93c" stroke-width="3" stroke-linecap="round"/><path d="M18 75C28 71 42 71 49 76V90C42 85 28 85 18 90Z" fill="#d4a93c"/><path d="M82 75C72 71 58 71 51 76V90C58 85 72 85 82 90Z" fill="#d4a93c"/></svg><span>Your Deen Hub</span></a><nav id="nav"></nav><button id="inst" hidden>Install app</button><button id="th" class="tg" type="button">Light mode</button></header>
 <main id="app"></main>
 <footer><p id="ih" hidden>To install on iPhone or iPad, tap the Share button, then Add to Home Screen.</p><a href="#about">About and sources</a> · <a href="/privacy/">Privacy</a> · Free tools, no accounts. Trackers are saved only in this browser on this device, so clearing browser data erases them. These tools are aids, not a source of rulings: for your own situation, ask a qualified scholar.</footer>
 </div>
@@ -318,6 +323,10 @@ a.innerHTML='<h1>About and sources</h1><p class="lead">Your Deen Hub is a small,
 function route(){var h=location.hash.slice(1);if(!V[h])h="home";
 $("nav").innerHTML=T.map(function(x){return'<a href="#'+x[0]+'"'+(x[0]===h?' class="on"':"")+'>'+x[1].split(" ")[0]+'</a>'}).join("")+'<a href="#about"'+(h==="about"?' class="on"':"")+'>About</a><a href="/guides/">Guides</a>';
 clearInterval(window.dhT);if(window.dhC){window.removeEventListener("deviceorientationabsolute",window.dhC,true);window.removeEventListener("deviceorientation",window.dhC,true);window.dhC=null}$("app").className="";V[h]($("app"));document.title=(h==="home"?"":(h==="about"?"About and sources":T.filter(function(x){return x[0]===h})[0][1])+" – ")+"Your Deen Hub"}
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);$("th").textContent=t==="dark"?"Light mode":"Dark mode";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#0b0b0b":"#f6f1e4")}
+var th0="dark";try{th0=localStorage.getItem("dh-theme")||"dark"}catch(e){}
+setTheme(th0);
+$("th").addEventListener("click",function(){var t=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";try{localStorage.setItem("dh-theme",t)}catch(e){}setTheme(t)});
 var dip=null;
 function standalone(){return(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true}
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dip=e;if(!standalone())$("inst").hidden=false});
