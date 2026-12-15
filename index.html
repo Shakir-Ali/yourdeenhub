@@ -6,6 +6,13 @@
 <title>Your Deen Hub</title>
 <meta name="description" content="Free Islamic tools: Zakat calculator in any currency, prayer times, Qibla finder, tasbih counter, prayer and fasting trackers, and Hijri dates. No sign-up, and your data stays on your device.">
 <link rel="canonical" href="https://yourdeenhub.com/">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f6f7f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1815" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Deen Hub">
 <meta name="claude:search" content="Your Deen Hub is a small set of free Islamic tools: Zakat calculator in any currency, daily prayer tracker, fasting and qada tracker, Quran reading planner, and a Hijri date and Ramadan countdown. Trackers are saved only on the person's own device. Looks like a calm green-and-paper utility site.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -47,6 +54,7 @@ th,td{padding:6px 4px;text-align:center;font-size:14px}th{font-weight:600;color:
 .bar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin:10px 0}.bar div{height:100%;background:var(--ac)}
 .bt{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
 footer a,.card a{color:var(--ac)}
+[hidden]{display:none!important}#inst{padding:6px 12px;font-size:13px}
 .hero a{color:var(--ai)}
 .tr-now td{background:var(--soft);font-weight:600}
 @media print{header,footer,.noprint,nav{display:none!important}body{background:#fff;color:#000}.card{border:0;padding:0}.card.sc{overflow:visible}table{min-width:0}th,td{padding:3px 4px;font-size:13px}.lead,.mu{color:#333}}
@@ -64,9 +72,9 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--ln);color:var
 </head>
 <body>
 <div class="w">
-<header><a class="logo" href="#home">Your Deen Hub</a><nav id="nav"></nav></header>
+<header><a class="logo" href="#home">Your Deen Hub</a><nav id="nav"></nav><button id="inst" hidden>Install app</button></header>
 <main id="app"></main>
-<footer><a href="#about">About and sources</a> · Free tools, no accounts. Trackers are saved only in this browser on this device, so clearing browser data erases them. These tools are aids, not a source of rulings: for your own situation, ask a qualified scholar.</footer>
+<footer><p id="ih" hidden>To install on iPhone or iPad, tap the Share button, then Add to Home Screen.</p><a href="#about">About and sources</a> · Free tools, no accounts. Trackers are saved only in this browser on this device, so clearing browser data erases them. These tools are aids, not a source of rulings: for your own situation, ask a qualified scholar.</footer>
 </div>
 <script>
 (function(){
@@ -299,6 +307,13 @@ a.innerHTML='<h1>About and sources</h1><p class="lead">Your Deen Hub is a small,
 function route(){var h=location.hash.slice(1);if(!V[h])h="home";
 $("nav").innerHTML=T.map(function(x){return'<a href="#'+x[0]+'"'+(x[0]===h?' class="on"':"")+'>'+x[1].split(" ")[0]+'</a>'}).join("")+'<a href="#about"'+(h==="about"?' class="on"':"")+'>About</a><a href="/guides/">Guides</a>';
 clearInterval(window.dhT);if(window.dhC){window.removeEventListener("deviceorientationabsolute",window.dhC,true);window.removeEventListener("deviceorientation",window.dhC,true);window.dhC=null}$("app").className="";V[h]($("app"));document.title=(h==="home"?"":(h==="about"?"About and sources":T.filter(function(x){return x[0]===h})[0][1])+" – ")+"Your Deen Hub"}
+var dip=null;
+function standalone(){return(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true}
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dip=e;if(!standalone())$("inst").hidden=false});
+$("inst").addEventListener("click",function(){if(!dip)return;dip.prompt();dip.userChoice.then(function(){dip=null;$("inst").hidden=true})});
+window.addEventListener("appinstalled",function(){$("inst").hidden=true});
+if(/iphone|ipad|ipod/i.test(navigator.userAgent||"")&&!standalone())$("ih").hidden=false;
+try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("/sw.js").catch(function(){})}catch(e){}
 window.addEventListener("hashchange",route);route();
 })();
 </script>
